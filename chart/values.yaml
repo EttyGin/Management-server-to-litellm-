@@ -1,0 +1,48 @@
+replicaCount: 1
+
+image:
+  repository: litellm-key-manager
+  tag: ""           # defaults to .Chart.AppVersion
+  pullPolicy: IfNotPresent
+
+config:
+  litellmBaseUrl: http://litellm:4000
+  tagsEnabled: true
+
+# LiteLLM master key. Either reference an existing secret, or let the chart
+# create one from `masterKey.value` (convenient for dev, not for prod).
+masterKey:
+  existingSecret: ""        # name of a secret containing the key
+  existingSecretKey: LITELLM_MASTER_KEY
+  value: ""                 # used only when existingSecret is empty
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: key-manager.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

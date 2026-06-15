@@ -1,0 +1,6 @@
+apiVersion: v2
+name: litellm-key-manager
+description: FastAPI service that governs LiteLLM virtual keys under a metadata/tag convention
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
